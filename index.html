@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAHRAD'S APPOINTMENT OFFICE</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Vazirmatn:wght@400;500;600;700&display=swap');
+:root{--ink:#28231f;--paper:#f1e7d2;--cream:#fbf5e9;--wine:#71343b;--muted:#8a7966;--line:#cbb99c;--gold:#b58a4b}
+*{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font-family:'Vazirmatn',sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:28px 20px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:13px;font:11px 'DM Mono';letter-spacing:1.5px;color:var(--muted);direction:ltr}
+.stamp{border:1px solid var(--wine);color:var(--wine);padding:7px 10px;transform:rotate(-5deg);font:10px 'DM Mono';}
+.hero{text-align:center;padding:34px 10px 30px}
+.poster{display:block;width:100%;height:auto;margin:0 auto 28px;border:1px solid var(--line);box-shadow:7px 7px 0 rgba(113,52,59,.12)}
+.kicker{font:11px 'DM Mono';letter-spacing:3px;color:var(--wine);direction:ltr}
+h1{font:700 clamp(38px,8vw,66px)/1.04 'Playfair Display',serif;direction:ltr;margin:16px 0 12px;letter-spacing:-1.5px}
+h1 em{color:var(--wine)}
+.subtitle{font-size:14px;color:var(--muted);line-height:2;max-width:470px;margin:0 auto}
+.rule{display:flex;align-items:center;gap:14px;color:var(--gold);margin:22px auto;max-width:250px;font:12px 'DM Mono';direction:ltr}.rule:before,.rule:after{content:"";height:1px;background:var(--line);flex:1}
+.card{background:var(--cream);border:1px solid var(--line);padding:clamp(20px,5vw,36px);box-shadow:8px 8px 0 rgba(113,52,59,.08)}
+.cardhead{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:24px}
+.cardhead h2{font:600 24px 'Playfair Display',serif;margin:0;direction:ltr}
+.small{font:10px 'DM Mono';color:var(--muted);direction:ltr}
+label{display:block;font-size:12px;font-weight:600;margin:17px 0 8px}
+input,select,textarea{width:100%;border:1px solid var(--line);background:#fffaf1;padding:13px 12px;font:14px 'Vazirmatn';color:var(--ink);border-radius:0;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--wine);box-shadow:0 0 0 2px #71343b18}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.choice{position:relative}.choice input{position:absolute;opacity:0;width:1px;height:1px}.choice span{display:block;border:1px solid var(--line);padding:12px 5px;text-align:center;font-size:12px;cursor:pointer;background:#fffaf1}.choice input:checked+span{background:#71343b;color:#fff;border-color:#71343b}
+button{border:0;background:var(--wine);color:#fff;padding:15px 20px;font:600 14px 'Vazirmatn';cursor:pointer;width:100%;margin-top:24px;transition:.2s}
+button:hover{background:#51262c;transform:translateY(-1px)}
+.note{font-size:11px;color:var(--muted);line-height:1.9;margin-top:15px}
+.result{display:none;margin-top:20px;padding:18px;border:1px dashed var(--wine);background:#f7eee1;text-align:center;line-height:2}
+.result strong{color:var(--wine)}
+.footer{text-align:center;padding:28px 0;color:var(--muted);font:10px 'DM Mono';direction:ltr;letter-spacing:1px}
+.admin{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
+.admin summary{font-size:11px;color:var(--muted);cursor:pointer}
+.admin p{font-size:11px;line-height:1.9;color:var(--muted)}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.choices{grid-template-columns:1fr}.hero{padding-top:42px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span>EST. 2026 · PRIVATE APPOINTMENTS</span><span class="stamp">BY INVITATION<br>OR GOOD TIMING</span></div>
+  <header class="hero">
+    <img class="poster" src="poster.png" alt="پوستر وینتیج با مارادونا، دستگاه قهوه‌ساز، گیتار الکتریک و بند چهارخانه" />
+    <div class="kicker">THE MAHRAD OFFICE OF</div>
+    <h1>APPOINTMENT<br><em>&amp; AFFECTION</em></h1>
+    <p class="subtitle">درخواست رسمی برای یک دیدار غیررسمی.<br>قهوه، موسیقی، کمی گفت‌وگو؛ به انتخاب شما، با تأیید مدیریت.</p>
+    <div class="rule">PLEASE TAKE A NUMBER</div>
+  </header>
+  <main class="card">
+    <div class="cardhead"><h2>Request a meeting</h2><span class="small">FORM Nº 001</span></div>
+    <form id="booking">
+      <label for="guest">نام متقاضی</label>
+      <input id="guest" name="guest" placeholder="نام شما" required>
+      <div class="grid">
+        <div><label for="date">تاریخ پیشنهادی</label><input id="date" name="date" type="date" required></div>
+        <div><label for="time">ساعت پیشنهادی</label><select id="time" name="time" required><option value="">انتخاب ساعت</option><option>12:00</option><option>14:00</option><option>16:00</option><option>18:00</option><option>20:00</option></select></div>
+      </div>
+      <label>موضوع جلسه</label>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="kind" value="قهوه و گفت‌وگو" checked><span>☕ قهوه و گفت‌وگو</span></label>
+        <label class="choice"><input type="radio" name="kind" value="موسیقی و گپ"><span>♫ موسیقی و گپ</span></label>
+        <label class="choice"><input type="radio" name="kind" value="دیدار بی‌بهانه"><span>♥ دیدار بی‌بهانه</span></label>
+      </div>
+      <label for="message">توضیحات تکمیلی (اختیاری)</label>
+      <textarea id="message" name="message" rows="3" placeholder="در صورت نیاز، توضیحات خود را اینجا بنویسید..."></textarea>
+      <button type="submit">ارسال درخواست ملاقات ✦</button>
+    </form>
+    <div class="result" id="result" role="status"></div>
+    <p class="note">* ثبت درخواست به معنی تأیید ملاقات نیست. مدیریت محترم حق بررسی، پذیرش یا رد درخواست را برای خود محفوظ می‌داند. پاسخ نهایی از طریق هماهنگی مستقیم اعلام خواهد شد.</p>
+    <details class="admin">
+      <summary>بخش مدیریت · فقط برای نمایش نمونه</summary>
+      <p>این نسخه فعلاً نمایشی است: درخواست‌ها فقط در همین مرورگر نمایش داده می‌شوند و برای مهراد ارسال یا ذخیره نمی‌شوند. برای فعال شدن تأیید/رد واقعی، باید فرم را به یک سرویس دریافت پاسخ یا یک دیتابیس رایگان وصل کنیم.</p>
+    </details>
+  </main>
+  <footer class="footer">MAHRAD'S APPOINTMENT OFFICE · NO WALK-INS, PLEASE</footer>
+</div>
+<script>
+const form=document.getElementById('booking'), result=document.getElementById('result'), date=document.getElementById('date');
+const today=new Date(); date.min=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+form.addEventListener('submit',e=>{
+ e.preventDefault();
+ const d=new FormData(form), kind=d.get('kind');
+ const dateText=new Date(d.get('date')+'T12:00:00').toLocaleDateString('fa-IR',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+ const details=`درخواست ملاقات با مهراد\nنام: ${d.get('guest')}\nتاریخ: ${dateText}\nساعت: ${d.get('time')}\nموضوع: ${kind}\nتوضیحات: ${d.get('message')||'—'}`;
+ result.style.display='block';
+ result.innerHTML=`<strong>درخواست شما با موفقیت ثبتِ نمایشی شد.</strong><br>${dateText} · ساعت ${d.get('time')}<br>موضوع: ${kind}<br><small>وضعیت: در انتظار نظر مدیریت محترم.</small><br><button type="button" id="copy" style="margin-top:14px">کپی جزئیات درخواست</button>`;
+ document.getElementById('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(details);document.getElementById('copy').textContent='کپی شد ✓'}catch{document.getElementById('copy').textContent='امکان کپی خودکار نیست'}});
+ result.scrollIntoView({behavior:'smooth',block:'center'});
+});
+</script>
+</body></html>
