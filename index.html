@@ -91,5 +91,106 @@ form.addEventListener('submit',e=>{
  document.getElementById('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(details);document.getElementById('copy').textContent='کپی شد ✓'}catch{document.getElementById('copy').textContent='امکان کپی خودکار نیست'}});
  result.scrollIntoView({behavior:'smooth',block:'center'});
 });
+</script> 
+  
+<script>
+const SUPABASE_URL = 'YOUR_PROJECT_URL';
+const SUPABASE_KEY = 'YOUR_PUBLISHABLE_KEY';
+
+const form = document.getElementById('booking');
+const result = document.getElementById('result');
+const date = document.getElementById('date');
+const submitButton = form.querySelector('button[type="submit"]');
+
+const today = new Date();
+date.min = new Date(
+  today.getTime() - today.getTimezoneOffset() * 60000
+).toISOString().slice(0, 10);
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  if (!SUPABASE_URL.startsWith('https://') ||
+      SUPABASE_KEY === 'YOUR_PUBLISHABLE_KEY') {
+    alert('اطلاعات اتصال Supabase هنوز تنظیم نشده است.');
+    return;
+  }
+
+  const d = new FormData(form);
+
+  const appointment = {
+    guest_name: d.get('guest').trim(),
+    appointment_date: d.get('date'),
+    appointment_time: d.get('time'),
+    meeting_type: d.get('kind'),
+    message: d.get('message').trim() || null
+  };
+
+  submitButton.disabled = true;
+  submitButton.textContent = 'در حال ثبت درخواست...';
+
+  try {
+    const response = await fetch(
+      `${SUPABASE_URL}/rest/v1/appointments`,
+      {
+        method: 'POST',
+        headers: {
+          'apikey': SUPABASE_KEY,
+          'Authorization': `Bearer ${SUPABASE_KEY}`,
+          'Content-Type': 'application/json',
+          'Prefer': 'return=representation'
+        },
+        body: JSON.stringify(appointment)
+      }
+    );
+
+    if (!response.ok) {
+      const error = await response.json();
+      throw new Error(error.message || 'خطا در ثبت درخواست');
+    }
+
+    const dateText = new Date(
+      appointment.appointment_date + 'T12:00:00'
+    ).toLocaleDateString('fa-IR', {
+      weekday: 'long',
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric'
+    });
+
+    result.replaceChildren();
+
+    const heading = document.createElement('strong');
+    heading.textContent = 'درخواست شما با موفقیت ثبت شد.';
+
+    const info = document.createElement('p');
+    info.textContent =
+      `${dateText} · ساعت ${appointment.appointment_time}`;
+
+    const status = document.createElement('small');
+    status.textContent =
+      'وضعیت: در انتظار تأیید مدیریت محترم.';
+
+    result.append(heading, info, status);
+    result.style.display = 'block';
+
+    form.reset();
+
+    result.scrollIntoView({
+      behavior: 'smooth',
+      block: 'center'
+    });
+
+  } catch (error) {
+    console.error(error);
+    alert('ثبت درخواست انجام نشد. لطفاً دوباره تلاش کنید.');
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = 'ارسال درخواست ملاقات ✦';
+  }
+});
 </script>
+</body>
+</html>
+
 </body></html>
