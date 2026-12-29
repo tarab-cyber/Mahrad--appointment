@@ -5,126 +5,480 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MAHRAD'S APPOINTMENT OFFICE</title>
+
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Vazirmatn:wght@400;500;600;700&display=swap');
-:root{--ink:#28231f;--paper:#f1e7d2;--cream:#fbf5e9;--wine:#71343b;--muted:#8a7966;--line:#cbb99c;--gold:#b58a4b}
+
+:root{
+--ink:#28231f;
+--paper:#f1e7d2;
+--cream:#fbf5e9;
+--wine:#71343b;
+--muted:#8a7966;
+--line:#cbb99c;
+--gold:#b58a4b;
+}
+
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:'Vazirmatn',sans-serif}
+
+body{
+margin:0;
+background:var(--paper);
+color:var(--ink);
+font-family:'Vazirmatn',sans-serif;
+}
+
 .wrap{max-width:780px;margin:0 auto;padding:28px 20px 60px}
-.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:13px;font:11px 'DM Mono';letter-spacing:1.5px;color:var(--muted);direction:ltr}
-.stamp{border:1px solid var(--wine);color:var(--wine);padding:7px 10px;transform:rotate(-5deg);font:10px 'DM Mono'}
+
+.top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+border-bottom:1px solid var(--line);
+padding-bottom:13px;
+font:11px 'DM Mono';
+letter-spacing:1.5px;
+color:var(--muted);
+direction:ltr;
+}
+
+.stamp{
+border:1px solid var(--wine);
+color:var(--wine);
+padding:7px 10px;
+transform:rotate(-5deg);
+font:10px 'DM Mono';
+}
+
 .hero{text-align:center;padding:34px 10px 30px}
-.poster{display:block;width:100%;height:auto;margin:0 auto 28px;border:1px solid var(--line);box-shadow:7px 7px 0 rgba(113,52,59,.12)}
-.kicker{font:11px 'DM Mono';letter-spacing:3px;color:var(--wine);direction:ltr}
-h1{font:700 clamp(38px,8vw,66px)/1.04 'Playfair Display',serif;direction:ltr;margin:16px 0 12px;letter-spacing:-1.5px}
+
+.poster{
+display:block;
+width:100%;
+height:auto;
+margin:0 auto 28px;
+border:1px solid var(--line);
+box-shadow:7px 7px 0 rgba(113,52,59,.12);
+}
+
+.kicker{
+font:11px 'DM Mono';
+letter-spacing:3px;
+color:var(--wine);
+direction:ltr;
+}
+
+h1{
+font:700 clamp(38px,8vw,66px)/1.04 'Playfair Display',serif;
+direction:ltr;
+margin:16px 0 12px;
+letter-spacing:-1.5px;
+}
+
 h1 em{color:var(--wine)}
-.subtitle{font-size:14px;color:var(--muted);line-height:2;max-width:470px;margin:0 auto}
-.rule{display:flex;align-items:center;gap:14px;color:var(--gold);margin:22px auto;max-width:250px;font:12px 'DM Mono';direction:ltr}
-.rule:before,.rule:after{content:"";height:1px;background:var(--line);flex:1}
-.card{background:var(--cream);border:1px solid var(--line);padding:clamp(20px,5vw,36px);box-shadow:8px 8px 0 rgba(113,52,59,.08)}
-.cardhead{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:24px}
-.cardhead h2{font:600 24px 'Playfair Display',serif;margin:0;direction:ltr}
-.small{font:10px 'DM Mono';color:var(--muted);direction:ltr}
-label{display:block;font-size:12px;font-weight:600;margin:17px 0 8px}
-input,select,textarea{width:100%;border:1px solid var(--line);background:#fffaf1;padding:13px 12px;font:14px 'Vazirmatn';color:var(--ink);border-radius:0;outline:none}
-input:focus,select:focus,textarea:focus{border-color:var(--wine);box-shadow:0 0 0 2px #71343b18}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
-.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+
+.subtitle{
+font-size:14px;
+color:var(--muted);
+line-height:2;
+max-width:470px;
+margin:0 auto;
+}
+
+.rule{
+display:flex;
+align-items:center;
+gap:14px;
+color:var(--gold);
+margin:22px auto;
+max-width:250px;
+font:12px 'DM Mono';
+direction:ltr;
+}
+
+.rule:before,.rule:after{
+content:"";
+height:1px;
+background:var(--line);
+flex:1;
+}
+
+.card{
+background:var(--cream);
+border:1px solid var(--line);
+padding:clamp(20px,5vw,36px);
+box-shadow:8px 8px 0 rgba(113,52,59,.08);
+}
+
+.cardhead{
+display:flex;
+justify-content:space-between;
+gap:10px;
+align-items:center;
+margin-bottom:24px;
+}
+
+.cardhead h2{
+font:600 24px 'Playfair Display',serif;
+margin:0;
+direction:ltr;
+}
+
+.small{
+font:10px 'DM Mono';
+color:var(--muted);
+direction:ltr;
+}
+
+label{
+display:block;
+font-size:12px;
+font-weight:600;
+margin:17px 0 8px;
+}
+
+input,select,textarea{
+width:100%;
+border:1px solid var(--line);
+background:#fffaf1;
+padding:13px 12px;
+font:14px 'Vazirmatn';
+color:var(--ink);
+border-radius:0;
+outline:none;
+}
+
+input:focus,select:focus,textarea:focus{
+border-color:var(--wine);
+box-shadow:0 0 0 2px #71343b18;
+}
+
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:0 14px;
+}
+
+.choices{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:8px;
+}
+
 .choice{position:relative}
-.choice input{position:absolute;opacity:0;width:1px;height:1px}
-.choice span{display:block;border:1px solid var(--line);padding:12px 5px;text-align:center;font-size:12px;cursor:pointer;background:#fffaf1}
-.choice input:checked+span{background:#71343b;color:#fff;border-color:#71343b}
-button{border:0;background:var(--wine);color:#fff;padding:15px 20px;font:600 14px 'Vazirmatn';cursor:pointer;width:100%;margin-top:24px;transition:.2s}
-button:hover{background:#51262c;transform:translateY(-1px)}
-button:disabled{opacity:.6;cursor:wait;transform:none}
-.note{font-size:11px;color:var(--muted);line-height:1.9;margin-top:15px}
-.result{display:none;margin-top:20px;padding:18px;border:1px dashed var(--wine);background:#f7eee1;text-align:center;line-height:2}
+
+.choice input{
+position:absolute;
+opacity:0;
+width:1px;
+}
+
+.choice span{
+display:block;
+border:1px solid var(--line);
+padding:12px 5px;
+text-align:center;
+font-size:12px;
+cursor:pointer;
+background:#fffaf1;
+}
+
+.choice input:checked+span{
+background:#71343b;
+color:#fff;
+border-color:#71343b;
+}
+
+button{
+border:0;
+background:var(--wine);
+color:#fff;
+padding:13px 18px;
+font:600 13px 'Vazirmatn';
+cursor:pointer;
+width:100%;
+margin-top:15px;
+transition:.2s;
+}
+
+button:hover{background:#51262c}
+button:disabled{opacity:.5;cursor:wait}
+
+.note{
+font-size:11px;
+color:var(--muted);
+line-height:1.9;
+margin-top:15px;
+}
+
+.result{
+display:none;
+margin-top:20px;
+padding:18px;
+border:1px dashed var(--wine);
+background:#f7eee1;
+text-align:center;
+line-height:2;
+overflow-wrap:anywhere;
+}
+
 .result strong{color:var(--wine)}
-.footer{text-align:center;padding:28px 0;color:var(--muted);font:10px 'DM Mono';direction:ltr;letter-spacing:1px}
-.admin{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
-.admin summary{font-size:11px;color:var(--muted);cursor:pointer}
-.admin p{font-size:11px;line-height:1.9;color:var(--muted)}
-@media(max-width:520px){.grid{grid-template-columns:1fr}.choices{grid-template-columns:1fr}.hero{padding-top:42px}}
+
+.footer{
+text-align:center;
+padding:28px 0;
+color:var(--muted);
+font:10px 'DM Mono';
+direction:ltr;
+letter-spacing:1px;
+}
+
+.admin{
+margin-top:25px;
+border-top:1px solid var(--line);
+padding-top:18px;
+}
+
+.admin summary{
+font-size:12px;
+color:var(--wine);
+cursor:pointer;
+font-weight:600;
+}
+
+.adminBox{
+margin-top:18px;
+padding:18px;
+border:1px solid var(--line);
+background:#f7eee1;
+}
+
+.adminTitle{
+font:600 22px 'Playfair Display',serif;
+direction:ltr;
+margin:0 0 15px;
+}
+
+.adminMessage{
+font-size:12px;
+line-height:1.8;
+color:var(--wine);
+}
+
+.appointment{
+border:1px solid var(--line);
+background:#fffaf1;
+padding:16px;
+margin-top:13px;
+line-height:2;
+font-size:12px;
+overflow-wrap:anywhere;
+}
+
+.appointment strong{
+color:var(--wine);
+font-size:14px;
+}
+
+.appointmentActions{
+display:flex;
+gap:8px;
+}
+
+.appointmentActions button{
+flex:1;
+font-size:12px;
+}
+
+.approve{background:#42674b}
+.decline{background:#8c3737}
+
+.status{
+display:inline-block;
+padding:3px 9px;
+margin-top:8px;
+border:1px solid var(--line);
+font-size:11px;
+}
+
+.status.pending{color:#8b672b}
+.status.approved{color:#42674b}
+.status.declined{color:#8c3737}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:8px;
+margin:18px 0;
+text-align:center;
+}
+
+.stat{
+background:#fffaf1;
+border:1px solid var(--line);
+padding:12px 5px;
+}
+
+.stat strong{
+display:block;
+font:24px 'Playfair Display',serif;
+color:var(--wine);
+}
+
+.stat span{font-size:10px;color:var(--muted)}
+
+[hidden]{display:none!important}
+
+@media(max-width:520px){
+.grid{grid-template-columns:1fr}
+.choices{grid-template-columns:1fr}
+.hero{padding-top:42px}
+.appointmentActions{flex-direction:column}
+}
 </style>
 </head>
+
 <body>
 <div class="wrap">
-  <div class="top">
-    <span>EST. 2026 · PRIVATE APPOINTMENTS</span>
-    <span class="stamp">BY INVITATION<br>OR GOOD TIMING</span>
-  </div>
 
-  <header class="hero">
-    <img class="poster" src="poster.png" alt="پوستر وینتیج با مارادونا، دستگاه قهوه‌ساز، گیتار الکتریک و بند چهارخانه">
-    <div class="kicker">THE MAHRAD OFFICE OF</div>
-    <h1>APPOINTMENT<br><em>&amp; AFFECTION</em></h1>
-    <p class="subtitle">درخواست رسمی برای یک دیدار غیررسمی.<br>قهوه، موسیقی، کمی گفت‌وگو؛ به انتخاب شما، با تأیید مدیریت.</p>
-    <div class="rule">PLEASE TAKE A NUMBER</div>
-  </header>
+<div class="top">
+<span>EST. 2026 · PRIVATE APPOINTMENTS</span>
+<span class="stamp">BY INVITATION<br>OR GOOD TIMING</span>
+</div>
 
-  <main class="card">
-    <div class="cardhead">
-      <h2>Request a meeting</h2>
-      <span class="small">FORM Nº 001</span>
-    </div>
+<header class="hero">
+<img class="poster" src="poster.png" alt="Mahrad poster">
+<div class="kicker">THE MAHRAD OFFICE OF</div>
+<h1>APPOINTMENT<br><em>&amp; AFFECTION</em></h1>
+<p class="subtitle">
+درخواست رسمی برای یک دیدار غیررسمی.<br>
+قهوه، موسیقی، کمی گفت‌وگو؛ به انتخاب شما، با تأیید مدیریت.
+</p>
+<div class="rule">PLEASE TAKE A NUMBER</div>
+</header>
 
-    <form id="booking">
-      <label for="guest">نام متقاضی</label>
-      <input id="guest" name="guest" placeholder="نام شما" required>
+<main class="card">
 
-      <div class="grid">
-        <div>
-          <label for="date">تاریخ پیشنهادی</label>
-          <input id="date" name="date" type="date" required>
-        </div>
-        <div>
-          <label for="time">ساعت پیشنهادی</label>
-          <select id="time" name="time" required>
-            <option value="">انتخاب ساعت</option>
-            <option>12:00</option>
-            <option>14:00</option>
-            <option>16:00</option>
-            <option>18:00</option>
-            <option>20:00</option>
-          </select>
-        </div>
-      </div>
+<div class="cardhead">
+<h2>Request a meeting</h2>
+<span class="small">FORM Nº 001</span>
+</div>
 
-      <label>موضوع جلسه</label>
-      <div class="choices">
-        <label class="choice">
-          <input type="radio" name="kind" value="قهوه و گفت‌وگو" checked>
-          <span>☕ قهوه و گفت‌وگو</span>
-        </label>
-        <label class="choice">
-          <input type="radio" name="kind" value="موسیقی و گپ">
-          <span>♫ موسیقی و گپ</span>
-        </label>
-        <label class="choice">
-          <input type="radio" name="kind" value="دیدار بی‌بهانه">
-          <span>♥ دیدار بی‌بهانه</span>
-        </label>
-      </div>
+<form id="booking">
 
-      <label for="message">توضیحات تکمیلی (اختیاری)</label>
-      <textarea id="message" name="message" rows="3" placeholder="در صورت نیاز، توضیحات خود را اینجا بنویسید..."></textarea>
+<label for="guest">نام متقاضی</label>
+<input id="guest" name="guest" placeholder="نام شما" required>
 
-      <button type="submit">ارسال درخواست ملاقات ✦</button>
-    </form>
+<div class="grid">
+<div>
+<label for="date">تاریخ پیشنهادی</label>
+<input id="date" name="date" type="date" required>
+</div>
 
-    <div class="result" id="result" role="status"></div>
+<div>
+<label for="time">ساعت پیشنهادی</label>
+<select id="time" name="time" required>
+<option value="">انتخاب ساعت</option>
+<option>12:00</option>
+<option>14:00</option>
+<option>16:00</option>
+<option>18:00</option>
+<option>20:00</option>
+</select>
+</div>
+</div>
 
-    <p class="note">
-      * ثبت درخواست به معنی تأیید ملاقات نیست. مدیریت محترم حق بررسی، پذیرش یا رد درخواست را برای خود محفوظ می‌داند. پاسخ نهایی از طریق هماهنگی مستقیم اعلام خواهد شد.
-    </p>
+<label>موضوع جلسه</label>
 
-    <details class="admin">
-      <summary>بخش مدیریت</summary>
-      <p>درخواست‌ها در پایگاه داده ذخیره می‌شوند. مشاهده و تأیید درخواست‌ها در مرحله بعد با ورود مدیران فعال خواهد شد.</p>
-    </details>
-  </main>
+<div class="choices">
+<label class="choice">
+<input type="radio" name="kind" value="قهوه و گفت‌وگو" checked>
+<span>☕ قهوه و گفت‌وگو</span>
+</label>
 
-  <footer class="footer">MAHRAD'S APPOINTMENT OFFICE · NO WALK-INS, PLEASE</footer>
+<label class="choice">
+<input type="radio" name="kind" value="موسیقی و گپ">
+<span>♫ موسیقی و گپ</span>
+</label>
+
+<label class="choice">
+<input type="radio" name="kind" value="دیدار بی‌بهانه">
+<span>♥ دیدار بی‌بهانه</span>
+</label>
+</div>
+
+<label for="message">توضیحات تکمیلی (اختیاری)</label>
+<textarea id="message" name="message" rows="3" placeholder="توضیحات خود را بنویسید..."></textarea>
+
+<button type="submit" id="submitBooking">ارسال درخواست ملاقات ✦</button>
+</form>
+
+<div class="result" id="result" role="status"></div>
+
+<p class="note">
+* ثبت درخواست به معنی تأیید ملاقات نیست. مدیریت محترم حق بررسی، پذیرش یا رد درخواست را برای خود محفوظ می‌داند.
+</p>
+
+<div class="admin">
+<details id="adminDetails">
+<summary>بخش مدیریت · ADMIN OFFICE</summary>
+
+<div class="adminBox">
+
+<div id="adminLogin">
+
+<h2 class="adminTitle">ADMIN LOGIN</h2>
+
+<label for="adminEmail">ایمیل مدیر</label>
+<input id="adminEmail" type="email" placeholder="Email address" autocomplete="username">
+
+<label for="adminPassword">رمز عبور</label>
+<input id="adminPassword" type="password" placeholder="Password" autocomplete="current-password">
+
+<button type="button" id="adminLoginBtn">ورود به پنل مدیریت</button>
+
+<p id="adminMessage" class="adminMessage" aria-live="polite"></p>
+
+</div>
+
+<div id="adminPanel" hidden>
+
+<h2 class="adminTitle">APPOINTMENT DESK</h2>
+
+<p id="adminWelcome"></p>
+
+<div class="stats">
+<div class="stat">
+<strong id="pendingCount">0</strong>
+<span>در انتظار</span>
+</div>
+<div class="stat">
+<strong id="approvedCount">0</strong>
+<span>تأییدشده</span>
+</div>
+<div class="stat">
+<strong id="declinedCount">0</strong>
+<span>ردشده</span>
+</div>
+</div>
+
+<button type="button" id="refreshAppointments">به‌روزرسانی درخواست‌ها</button>
+
+<div id="appointmentsList"></div>
+
+<button type="button" id="adminLogout">خروج از حساب</button>
+
+</div>
+</div>
+</details>
+</div>
+
+</main>
+
+<footer class="footer">
+MAHRAD'S APPOINTMENT OFFICE · NO WALK-INS, PLEASE
+</footer>
+
 </div>
 
 <script>
@@ -133,13 +487,39 @@ const SUPABASE_KEY = 'sb_publishable_JLv6o30vrV0dXfdf8Oc-mg_5MYRcDOd';
 
 const form = document.getElementById('booking');
 const result = document.getElementById('result');
-const date = document.getElementById('date');
-const submitButton = form.querySelector('button[type="submit"]');
+const dateInput = document.getElementById('date');
+const submitButton = document.getElementById('submitBooking');
+
+let accessToken = null;
+let adminUser = null;
 
 const today = new Date();
-date.min = new Date(
+dateInput.min = new Date(
   today.getTime() - today.getTimezoneOffset() * 60000
-).toISOString().slice(0, 10);
+).toISOString().slice(0,10);
+
+function apiHeaders(token = null) {
+  return {
+    'apikey': SUPABASE_KEY,
+    'Authorization': `Bearer ${token || SUPABASE_KEY}`,
+    'Content-Type': 'application/json'
+  };
+}
+
+function showAdminMessage(message) {
+  document.getElementById('adminMessage').textContent = message;
+}
+
+function formatDate(value) {
+  return new Date(value + 'T12:00:00').toLocaleDateString('fa-IR', {
+    weekday:'long',
+    year:'numeric',
+    month:'long',
+    day:'numeric'
+  });
+}
+
+// PUBLIC APPOINTMENT SUBMISSION
 
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -162,29 +542,18 @@ form.addEventListener('submit', async (e) => {
     const response = await fetch(
       `${SUPABASE_URL}/rest/v1/appointments`,
       {
-        method: 'POST',
-        headers: {
-          'apikey': SUPABASE_KEY,
-          'Content-Type': 'application/json',
-          'Prefer': 'return=representation'
+        method:'POST',
+        headers:{
+          ...apiHeaders(),
+          'Prefer':'return=minimal'
         },
-        body: JSON.stringify(appointment)
+        body:JSON.stringify(appointment)
       }
     );
 
     if (!response.ok) {
-      const errorText = await response.text();
-      throw new Error(errorText || `خطای سرور: ${response.status}`);
+      throw new Error(await response.text());
     }
-
-    const dateText = new Date(
-      appointment.appointment_date + 'T12:00:00'
-    ).toLocaleDateString('fa-IR', {
-      weekday: 'long',
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric'
-    });
 
     result.replaceChildren();
 
@@ -192,41 +561,259 @@ form.addEventListener('submit', async (e) => {
     heading.textContent = 'درخواست شما با موفقیت ثبت شد.';
 
     const info = document.createElement('p');
-    info.textContent = `${dateText} · ساعت ${appointment.appointment_time}`;
+    info.textContent =
+      `${formatDate(appointment.appointment_date)} · ساعت ${appointment.appointment_time}`;
 
     const status = document.createElement('small');
     status.textContent = 'وضعیت: در انتظار تأیید مدیریت محترم.';
 
-    result.append(heading, info, status);
+    result.append(heading,info,status);
     result.style.display = 'block';
-
     form.reset();
 
-    result.scrollIntoView({
-      behavior: 'smooth',
-      block: 'center'
-    });
-
-  } catch (error) {
-    console.error('Supabase error:', error);
-    result.replaceChildren();
-
-    const errorMessage = document.createElement('p');
-    errorMessage.textContent =
-      'ثبت درخواست انجام نشد. لطفاً دوباره تلاش کنید.';
-
-    const detail = document.createElement('small');
-    detail.textContent = error.message;
-
-    result.append(errorMessage, detail);
+  } catch(error) {
+    console.error(error);
+    result.textContent = 'خطا در ثبت درخواست: ' + error.message;
     result.style.display = 'block';
-    result.scrollIntoView({behavior:'smooth', block:'center'});
-
   } finally {
     submitButton.disabled = false;
     submitButton.textContent = 'ارسال درخواست ملاقات ✦';
   }
 });
+
+// ADMIN LOGIN
+
+document.getElementById('adminLoginBtn').addEventListener('click', loginAdmin);
+
+async function loginAdmin() {
+  const email = document.getElementById('adminEmail').value.trim();
+  const password = document.getElementById('adminPassword').value;
+
+  if (!email || !password) {
+    showAdminMessage('ایمیل و رمز عبور را وارد کنید.');
+    return;
+  }
+
+  const button = document.getElementById('adminLoginBtn');
+  button.disabled = true;
+  showAdminMessage('در حال بررسی اطلاعات ورود...');
+
+  try {
+    const response = await fetch(
+      `${SUPABASE_URL}/auth/v1/token?grant_type=password`,
+      {
+        method:'POST',
+        headers:apiHeaders(),
+        body:JSON.stringify({email,password})
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.msg || data.message || 'ورود ناموفق بود.');
+    }
+
+    accessToken = data.access_token;
+    adminUser = data.user;
+
+    // Verify that this authenticated account is registered as an admin.
+    const check = await fetch(
+      `${SUPABASE_URL}/rest/v1/admin_users?select=user_id&user_id=eq.${encodeURIComponent(adminUser.id)}`,
+      {
+        headers:apiHeaders(accessToken)
+      }
+    );
+
+    if (!check.ok) {
+      throw new Error('بررسی دسترسی مدیر ناموفق بود: ' + await check.text());
+    }
+
+    const adminRows = await check.json();
+
+    if (!adminRows.length) {
+      accessToken = null;
+      adminUser = null;
+      throw new Error('این حساب در فهرست مدیران مجاز نیست.');
+    }
+
+    document.getElementById('adminLogin').hidden = true;
+    document.getElementById('adminPanel').hidden = false;
+
+    document.getElementById('adminWelcome').textContent =
+      'وارد شده با حساب: ' + adminUser.email;
+
+    document.getElementById('adminPassword').value = '';
+
+    await loadAppointments();
+
+  } catch(error) {
+    console.error(error);
+    showAdminMessage(error.message);
+  } finally {
+    button.disabled = false;
+  }
+}
+
+// LOAD APPOINTMENTS
+
+document.getElementById('refreshAppointments').addEventListener('click',loadAppointments);
+
+async function loadAppointments() {
+  if (!accessToken) return;
+
+  const list = document.getElementById('appointmentsList');
+  list.textContent = 'در حال دریافت درخواست‌ها...';
+
+  try {
+    const response = await fetch(
+      `${SUPABASE_URL}/rest/v1/appointments?select=id,guest_name,appointment_date,appointment_time,meeting_type,message,status,created_at&order=created_at.desc`,
+      {
+        headers:apiHeaders(accessToken)
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error(await response.text());
+    }
+
+    const appointments = await response.json();
+
+    document.getElementById('pendingCount').textContent =
+      appointments.filter(a => a.status === 'pending').length;
+
+    document.getElementById('approvedCount').textContent =
+      appointments.filter(a => a.status === 'approved').length;
+
+    document.getElementById('declinedCount').textContent =
+      appointments.filter(a => a.status === 'declined').length;
+
+    list.replaceChildren();
+
+    if (!appointments.length) {
+      list.textContent = 'هنوز هیچ درخواستی ثبت نشده است.';
+      return;
+    }
+
+    appointments.forEach(appointment => {
+      const card = document.createElement('div');
+      card.className = 'appointment';
+
+      const title = document.createElement('strong');
+      title.textContent = appointment.guest_name;
+
+      const details = document.createElement('p');
+      details.textContent =
+        `تاریخ: ${formatDate(appointment.appointment_date)}
+ساعت: ${appointment.appointment_time}
+موضوع: ${appointment.meeting_type}
+توضیحات: ${appointment.message || 'بدون توضیحات'}`;
+
+      const status = document.createElement('span');
+      status.className = 'status ' + appointment.status;
+      status.textContent = {
+        pending:'در انتظار بررسی',
+        approved:'تأیید شده',
+        declined:'رد شده'
+      }[appointment.status] || appointment.status;
+
+      card.append(title,details,status);
+
+      if (appointment.status === 'pending') {
+        const actions = document.createElement('div');
+        actions.className = 'appointmentActions';
+
+        const approve = document.createElement('button');
+        approve.className = 'approve';
+        approve.textContent = 'تأیید درخواست';
+        approve.addEventListener('click', () =>
+          updateAppointment(appointment.id,'approved',approve)
+        );
+
+        const decline = document.createElement('button');
+        decline.className = 'decline';
+        decline.textContent = 'رد درخواست';
+        decline.addEventListener('click', () =>
+          updateAppointment(appointment.id,'declined',decline)
+        );
+
+        actions.append(approve,decline);
+        card.append(actions);
+      }
+
+      list.append(card);
+    });
+
+  } catch(error) {
+    console.error(error);
+    list.textContent = 'خطا در دریافت درخواست‌ها: ' + error.message;
+  }
+}
+
+// APPROVE OR DECLINE
+
+async function updateAppointment(id,status,button) {
+  if (!accessToken) return;
+
+  if (!confirm(
+    status === 'approved'
+      ? 'این درخواست تأیید شود؟'
+      : 'این درخواست رد شود؟'
+  )) return;
+
+  button.disabled = true;
+
+  try {
+    const response = await fetch(
+      `${SUPABASE_URL}/rest/v1/appointments?id=eq.${encodeURIComponent(id)}`,
+      {
+        method:'PATCH',
+        headers:{
+          ...apiHeaders(accessToken),
+          'Prefer':'return=minimal'
+        },
+        body:JSON.stringify({status})
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error(await response.text());
+    }
+
+    await loadAppointments();
+
+  } catch(error) {
+    console.error(error);
+    alert('تغییر وضعیت انجام نشد: ' + error.message);
+    button.disabled = false;
+  }
+}
+
+// LOGOUT
+
+document.getElementById('adminLogout').addEventListener('click', async () => {
+  if (accessToken) {
+    try {
+      await fetch(`${SUPABASE_URL}/auth/v1/logout`, {
+        method:'POST',
+        headers:apiHeaders(accessToken)
+      });
+    } catch(error) {
+      console.error(error);
+    }
+  }
+
+  accessToken = null;
+  adminUser = null;
+
+  document.getElementById('adminPanel').hidden = true;
+  document.getElementById('adminLogin').hidden = false;
+  document.getElementById('adminEmail').value = '';
+  document.getElementById('adminPassword').value = '';
+
+  showAdminMessage('از حساب مدیریت خارج شدید.');
+});
 </script>
+
 </body>
 </html>
